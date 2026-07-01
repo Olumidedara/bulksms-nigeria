@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}Buy Credits — BulkSMS Nigeria{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto animate-fade-up">
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-900">Buy SMS Credits</h1>
+        <p class="text-gray-500 mt-1">Price: <strong>₦{{ price_per_unit|floatformat:2 }}/SMS</strong> · Minimum top-up: <strong>₦{{ minimum_topup }}</strong></p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 gradient-bg"></div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-3">Amount (₦)</label>
+            <div class="grid grid-cols-4 gap-3 mb-4">
+                <button type="button" class="amount-btn py-3 px-3 border-2 border-gray-200 rounded-xl text-sm font-medium hover:border-brand-500 hover:bg-brand-50 transition" data-amount="500">₦500</button>
+                <button type="button" class="amount-btn py-3 px-3 border-2 border-gray-200 rounded-xl text-sm font-medium hover:border-brand-500 hover:bg-brand-50 transition" data-amount="1000">₦1,000</button>
+                <button type="button" class="amount-btn py-3 px-3 border-2 border-gray-200 rounded-xl text-sm font-medium hover:border-brand-500 hover:bg-brand-50 transition" data-amount="2000">₦2,000</button>
+                <button type="button" class="amount-btn py-3 px-3 border-2 border-gray-200 rounded-xl text-sm font-medium hover:border-brand-500 hover:bg-brand-50 transition" data-amount="5000">₦5,000</button>
+            </div>
+            <input type="number" id="amount" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none" placeholder="Enter custom amount" min="{{ minimum_topup }}">
+            <p id="sms_count" class="text-sm text-gray-400 mt-2"></p>
+        </div>
+
+        <div class="space-y-3">
+            <button onclick="payWithPaystack()" class="w-full py-3.5 rounded-xl text-white font-semibold bg-gradient-to-r from-green-500 to-emerald-600 shadow-lg shadow-green-500/25 hover:shadow-xl hover:shadow-green-500/30 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                Pay with Paystack
+            </button>
+            <button onclick="payWithFlutterwave()" class="w-full py-3.5 rounded-xl text-white font-semibold bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                Pay with Flutterwave
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Bank Transfer</h3>
+        <p class="text-sm text-gray-500 mb-5">Transfer to any account below and upload your payment receipt.</p>
+
+        {% if bank_accounts %}
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            {% for acc in bank_accounts %}
+            <div class="border border-gray-200 rounded-xl p-5 hover:border-brand-200 transition">
+                <p class="text-sm font-semibold text-gray-900">{{ acc.bank_name }}</p>
+                <p class="text-xl font-bold text-brand-600 mt-1 tracking-wider">{{ acc.account_number }}</p>
+                <p class="text-sm text-gray-500 mt-1">{{ acc.account_name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
+            <p class="text-sm text-amber-700 font-medium">No bank accounts configured yet.</p>
+            <p class="text-xs text-amber-600 mt-1">Contact support for bank transfer details.</p>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'bank_transfer_confirm' %}" enctype="multipart/form-data" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Amount Transferred (₦)</label>
+                <input type="number" name="amount" placeholder="e.g. 2000" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none" required min="{{ minimum_topup }}">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Upload Receipt</label>
+                <div class="relative">
+                    <input type="file" name="receipt" accept="image/*" required class="w-full px-4 py-3 border border-gray-200 rounded-xl file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 transition">
+                </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl text-white font-semibold bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                Upload Receipt
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const amountInput = document.getElementById('amount');
+    const smsCount = document.getElementById('sms_count');
+    const pricePerSms = {{ price_per_unit|floatformat:2 }};
+
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.classList.remove('bg-brand-50', 'border-brand-500');
+                b.classList.add('border-gray-200');
+            });
+            btn.classList.remove('border-gray-200');
+            btn.classList.add('bg-brand-50', 'border-brand-500');
+            amountInput.value = btn.dataset.amount;
+            updateSmsCount();
+        });
+    });
+
+    amountInput.addEventListener('input', updateSmsCount);
+
+    function updateSmsCount() {
+        const amt = parseFloat(amountInput.value) || 0;
+        const sms = Math.floor(amt / pricePerSms);
+        smsCount.textContent = sms > 0 ? `≈ ${sms.toLocaleString()} SMS credits` : '';
+    }
+
+    function getAmount() {
+        const amt = parseFloat(amountInput.value);
+        if (!amt || amt < {{ minimum_topup }}) {
+            alert(`Minimum top-up is ₦{{ minimum_topup }}`);
+            return null;
+        }
+        return amt;
+    }
+
+    function payWithPaystack() {
+        const amount = getAmount();
+        if (!amount) return;
+        fetch('{% url "paystack_initialize" %}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
+            body: JSON.stringify({amount: amount})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.authorization_url) {
+                window.location.href = data.authorization_url;
+            } else {
+                alert(data.error || 'Payment initialization failed');
+            }
+        })
+        .catch(e => alert('Network error'));
+    }
+
+    function payWithFlutterwave() {
+        const amount = getAmount();
+        if (!amount) return;
+        fetch('{% url "flutterwave_initialize" %}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
+            body: JSON.stringify({amount: amount})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.authorization_url) {
+                window.location.href = data.authorization_url;
+            } else {
+                alert(data.error || 'Payment initialization failed');
+            }
+        })
+        .catch(e => alert('Network error'));
+    }
+</script>
+{% endblock %}

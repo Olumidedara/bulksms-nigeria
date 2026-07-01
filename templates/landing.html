@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block title %}BulkSMS Nigeria — Affordable Bulk SMS Service{% endblock %}
+{% block main_class %}max-w-full{% endblock %}
+{% block top_padding %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-screen flex items-center gradient-bg-subtle">
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gradient-to-br from-brand-200/30 to-purple-300/30 blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-gradient-to-tr from-pink-200/30 to-brand-300/30 blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-r from-brand-100/20 via-purple-100/20 to-pink-100/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-40">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="animate-fade-down mb-6">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-white/80 text-brand-700 border border-brand-200 shadow-sm">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse-soft"></span>
+                    Trusted by businesses across Nigeria
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 animate-fade-up">
+                <span class="gradient-text">Bulk SMS</span><br>
+                <span class="text-gray-900">at the Cheapest Rates</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-up" style="animation-delay: 0.1s">
+                Send thousands of messages instantly. <br class="hidden sm:block">₦3/SMS — no hidden fees, no monthly subscriptions.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style="animation-delay: 0.2s">
+                <a href="{% url 'register' %}" class="group relative inline-flex items-center px-8 py-4 rounded-xl text-white font-semibold text-lg overflow-hidden gradient-bg shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                    <span class="relative z-10">Get Started Free</span>
+                    <span class="ml-2 relative z-10 group-hover:translate-x-1 transition-transform">→</span>
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </a>
+                <a href="{% url 'login' %}" class="inline-flex items-center px-8 py-4 rounded-xl font-semibold text-gray-700 bg-white/80 border border-gray-200 hover:bg-white hover:border-gray-300 hover:shadow-lg transition-all duration-300">
+                    Sign In
+                    <span class="ml-2">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto animate-fade-up" style="animation-delay: 0.3s">
+            <div class="text-center p-4">
+                <p class="text-3xl font-bold text-gray-900">₦3</p>
+                <p class="text-sm text-gray-500">Per SMS</p>
+            </div>
+            <div class="text-center p-4">
+                <p class="text-3xl font-bold text-gray-900">100%</p>
+                <p class="text-sm text-gray-500">Uptime</p>
+            </div>
+            <div class="text-center p-4">
+                <p class="text-3xl font-bold text-gray-900">4</p>
+                <p class="text-sm text-gray-500">Networks</p>
+            </div>
+            <div class="text-center p-4">
+                <p class="text-3xl font-bold text-gray-900">2min</p>
+                <p class="text-sm text-gray-500">Setup</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold text-brand-600 uppercase tracking-widest">Features</span>
+            <h2 class="text-4xl font-bold text-gray-900 mt-3">Why Choose BulkSMS Nigeria?</h2>
+            <p class="text-gray-500 mt-4 max-w-xl mx-auto">Everything you need to reach your audience at the best rates in Nigeria.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">All Nigerian Networks</h3>
+                <p class="text-gray-500 leading-relaxed">MTN, Glo, Airtel, 9mobile — direct routes with 98%+ delivery rate. Every network, one platform.</p>
+            </div>
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Cheapest Rates</h3>
+                <p class="text-gray-500 leading-relaxed">From ₦3/SMS. No hidden fees, no monthly subscriptions. Pay only for what you send.</p>
+            </div>
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Instant Delivery</h3>
+                <p class="text-gray-500 leading-relaxed">Send to thousands in seconds with real-time delivery reports. Track every message.</p>
+            </div>
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Multiple Payments</h3>
+                <p class="text-gray-500 leading-relaxed">Paystack, Flutterwave, or Bank Transfer. Multiple ways to fund your account.</p>
+            </div>
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Contact Groups</h3>
+                <p class="text-gray-500 leading-relaxed">Organize your audience into groups. Import from CSV. Send to thousands with one click.</p>
+            </div>
+            <div class="group p-8 rounded-2xl bg-gray-50 border border-gray-100 card-hover">
+                <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Delivery Reports</h3>
+                <p class="text-gray-500 leading-relaxed">Know exactly what was delivered. Full message history with status tracking.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-24 gradient-bg-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold text-brand-600 uppercase tracking-widest">Pricing</span>
+            <h2 class="text-4xl font-bold text-gray-900 mt-3">Simple, Transparent Pricing</h2>
+            <p class="text-gray-500 mt-4 max-w-xl mx-auto">No surprises. No hidden charges. Just the best rates in Nigeria.</p>
+        </div>
+        <div class="max-w-lg mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-10 text-center card-hover relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-2 gradient-bg"></div>
+                <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider mb-4 inline-block">Pay As You Go</span>
+                <p class="text-6xl font-extrabold text-gray-900 mb-2">₦3</p>
+                <p class="text-gray-500 mb-6">per SMS — no minimum order</p>
+                <ul class="text-left space-y-4 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        All Nigerian networks
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Instant delivery reports
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        No monthly subscription
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Free sender ID registration
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Contact management & groups
+                    </li>
+                </ul>
+                <a href="{% url 'register' %}" class="block w-full py-4 rounded-xl text-white font-semibold text-lg gradient-bg shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                    Get Started — It's Free
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Ready to Start Sending?</h2>
+        <p class="text-xl text-gray-500 mb-8 max-w-2xl mx-auto">Join hundreds of Nigerian businesses using BulkSMS Nigeria to reach their audience.</p>
+        <a href="{% url 'register' %}" class="inline-flex items-center px-10 py-4 rounded-xl text-white font-semibold text-lg gradient-bg shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5">
+            Create Your Free Account
+            <span class="ml-2">→</span>
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold"><span class="gradient-text">SMS</span><span class="text-white">Nigeria</span></span>
+                <p class="text-sm mt-1">Nigeria's most affordable bulk SMS service.</p>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <span>© 2026 BulkSMS Nigeria</span>
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+                <a href="#" class="hover:text-white transition">Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

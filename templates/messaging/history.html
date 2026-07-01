@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Message History — BulkSMS Nigeria{% endblock %}
+{% block content %}
+<div class="animate-fade-up">
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-900">Message History</h1>
+        <p class="text-gray-500 mt-1">Track all your sent messages</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 overflow-hidden">
+        {% if logs %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-gray-500 border-b border-gray-100">
+                        <th class="py-3 px-4 font-medium">Recipient</th>
+                        <th class="py-3 px-4 font-medium">Message</th>
+                        <th class="py-3 px-4 font-medium">Status</th>
+                        <th class="py-3 px-4 font-medium">Reason</th>
+                        <th class="py-3 px-4 font-medium">Cost</th>
+                        <th class="py-3 px-4 font-medium">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition">
+                        <td class="py-3 px-4 font-mono text-gray-900">{{ log.recipient }}</td>
+                        <td class="py-3 px-4 max-w-xs truncate text-gray-600">{{ log.message }}</td>
+                        <td class="py-3 px-4">
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-full {% if log.status == 'delivered' %}bg-emerald-100 text-emerald-700{% elif log.status == 'sent' %}bg-blue-100 text-blue-700{% elif log.status == 'failed' %}bg-red-100 text-red-700{% else %}bg-gray-100 text-gray-700{% endif %}">
+                                {{ log.status }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-xs text-gray-400 max-w-xs truncate">{% if log.status == 'failed' %}{{ log.provider_message_id }}{% else %}—{% endif %}</td>
+                        <td class="py-3 px-4 text-gray-900 font-medium">₦{{ log.cost|floatformat:2 }}</td>
+                        <td class="py-3 px-4 text-gray-400 text-xs">{{ log.created_at|date:"M d, H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-12">
+            <div class="text-4xl mb-4 text-gray-300">
+                <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <p class="text-gray-400">No messages sent yet.</p>
+            <a href="{% url 'send_sms' %}" class="mt-3 inline-flex items-center text-sm font-medium text-brand-600 hover:text-brand-700">Send your first SMS →</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

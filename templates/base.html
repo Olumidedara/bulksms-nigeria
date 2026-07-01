@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BulkSMS Nigeria{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'fade-up': 'fadeUp 0.6s ease-out',
+                        'fade-down': 'fadeDown 0.4s ease-out',
+                        'slide-in': 'slideIn 0.3s ease-out',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        fadeUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        fadeDown: { '0%': { opacity: '0', transform: 'translateY(-10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        slideIn: { '0%': { transform: 'translateX(100%)', opacity: '0' }, '100%': { transform: 'translateX(0)', opacity: '1' } },
+                        pulseSoft: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0.7' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .toast { animation: slideIn 0.3s ease-out; }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+        }
+        .gradient-bg-subtle {
+            background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 50%, #fce7f3 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .input-field {
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        ::selection {
+            background: #6366f1;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen antialiased">
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-8">
+                    <a href="{% if user.is_authenticated %}/dashboard/{% else %}/{% endif %}" class="text-xl font-bold">
+                        <span class="gradient-text">SMS</span><span class="text-gray-800">Nigeria</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="text-gray-600 hover:text-brand-600 text-sm font-medium transition">Dashboard</a>
+                    <a href="{% url 'send_sms' %}" class="text-gray-600 hover:text-brand-600 text-sm font-medium transition">Send SMS</a>
+                    <a href="{% url 'contacts' %}" class="text-gray-600 hover:text-brand-600 text-sm font-medium transition">Contacts</a>
+                    <a href="{% url 'buy_credits' %}" class="text-gray-600 hover:text-brand-600 text-sm font-medium transition">Buy Credits</a>
+                    <a href="{% url 'message_history' %}" class="text-gray-600 hover:text-brand-600 text-sm font-medium transition">History</a>
+                    {% endif %}
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                    <div class="flex items-center space-x-3 bg-gradient-to-r from-brand-50 to-purple-50 px-4 py-1.5 rounded-full">
+                        <span class="text-sm font-semibold text-brand-700">₦{{ user.wallet.balance|floatformat:2 }}</span>
+                    </div>
+                    <a href="{% url 'profile' %}" class="text-sm text-gray-600 hover:text-brand-600 transition">{{ user.email }}</a>
+                    <a href="{% url 'logout' %}" class="text-sm px-4 py-1.5 rounded-full border border-red-200 text-red-500 hover:bg-red-50 transition">Logout</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="{% block main_class %}max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6{% endblock %}">
+        {% block top_padding %}<div class="pt-16"></div>{% endblock %}
+
+        {% if messages %}
+        <div class="fixed top-20 right-4 z-50 space-y-2 max-w-md">
+            {% for message in messages %}
+            <div class="toast px-5 py-3 rounded-xl shadow-lg text-white text-sm font-medium flex items-center {% if message.tags == 'success' %}bg-gradient-to-r from-green-500 to-emerald-500{% elif message.tags == 'error' %}bg-gradient-to-r from-red-500 to-rose-500{% elif message.tags == 'warning' %}bg-gradient-to-r from-yellow-500 to-amber-500{% else %}bg-gradient-to-r from-blue-500 to-indigo-500{% endif %}">
+                <span class="mr-2">
+                    {% if message.tags == 'success' %}✓{% elif message.tags == 'error' %}✗{% elif message.tags == 'warning' %}⚠{% else %}ℹ{% endif %}
+                </span>
+                {{ message }}
+                <button onclick="this.parentElement.remove()" class="ml-3 hover:opacity-70">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.toast').forEach(el => el.remove());
+        }, 5000);
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

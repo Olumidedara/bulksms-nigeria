@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — BulkSMS Nigeria{% endblock %}
+{% block content %}
+<div class="animate-fade-up">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p class="text-gray-500 mt-1">Welcome back, {{ user.email }}</p>
+        </div>
+        <a href="{% url 'send_sms' %}" class="inline-flex items-center px-6 py-3 rounded-xl text-white font-semibold gradient-bg shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5">
+            Send SMS
+            <span class="ml-2">→</span>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 card-hover relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full gradient-bg"></div>
+            <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Wallet Balance</p>
+            <p class="text-4xl font-extrabold text-gray-900 mt-2">₦{{ wallet.balance|floatformat:2 }}</p>
+            <a href="{% url 'buy_credits' %}" class="mt-4 inline-flex items-center text-sm font-medium text-brand-600 hover:text-brand-700 transition">
+                Top up
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 card-hover relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-emerald-400 to-emerald-600"></div>
+            <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Price per SMS</p>
+            <p class="text-4xl font-extrabold text-gray-900 mt-2">₦{{ sms_price|default:"3.00" }}</p>
+            <p class="text-sm text-gray-400 mt-1">Pay as you go</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 card-hover">
+            <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Quick Actions</p>
+            <div class="mt-4 space-y-2.5">
+                <a href="{% url 'send_sms' %}" class="flex items-center px-4 py-3 rounded-xl bg-gradient-to-r from-brand-50 to-brand-100/50 text-brand-700 hover:from-brand-100 hover:to-brand-200/50 transition text-sm font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                    Send SMS
+                </a>
+                <a href="{% url 'contacts' %}" class="flex items-center px-4 py-3 rounded-xl bg-gray-50 text-gray-700 hover:bg-gray-100 transition text-sm font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    Manage Contacts
+                </a>
+                <a href="{% url 'buy_credits' %}" class="flex items-center px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-50 to-emerald-100/50 text-emerald-700 hover:from-emerald-100 hover:to-emerald-200/50 transition text-sm font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Buy Credits
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h3 class="font-semibold text-lg text-gray-900 mb-4">Recent Transactions</h3>
+            {% if transactions %}
+            <div class="space-y-1">
+                {% for txn in transactions %}
+                <div class="flex justify-between items-center py-3 px-4 rounded-xl hover:bg-gray-50 transition -mx-4">
+                    <div>
+                        <p class="text-sm font-semibold text-gray-900">₦{{ txn.amount|floatformat:2 }}</p>
+                        <p class="text-xs text-gray-400">{{ txn.payment_method|title }} — {{ txn.created_at|timesince }} ago</p>
+                    </div>
+                    <span class="text-xs font-medium px-3 py-1.5 rounded-full {% if txn.status == 'completed' %}bg-emerald-100 text-emerald-700{% elif txn.status == 'pending' %}bg-amber-100 text-amber-700{% else %}bg-red-100 text-red-700{% endif %}">
+                        {{ txn.status }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-gray-400 text-sm text-center py-8">No transactions yet. <a href="{% url 'buy_credits' %}" class="text-brand-600 font-medium hover:underline">Buy credits</a> to get started.</p>
+            {% endif %}
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h3 class="font-semibold text-lg text-gray-900 mb-4">Recent Messages</h3>
+            {% if recent_messages %}
+            <div class="space-y-1">
+                {% for msg in recent_messages %}
+                <div class="flex justify-between items-center py-3 px-4 rounded-xl hover:bg-gray-50 transition -mx-4">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold text-gray-900">{{ msg.recipient }}</p>
+                        <p class="text-xs text-gray-400 truncate">{{ msg.message|truncatechars:40 }}</p>
+                    </div>
+                    <span class="text-xs font-medium px-3 py-1.5 rounded-full ml-3 flex-shrink-0 {% if msg.status == 'delivered' %}bg-emerald-100 text-emerald-700{% elif msg.status == 'sent' %}bg-blue-100 text-blue-700{% elif msg.status == 'failed' %}bg-red-100 text-red-700{% else %}bg-gray-100 text-gray-700{% endif %}">
+                        {{ msg.status }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-gray-400 text-sm text-center py-8">No messages sent yet. <a href="{% url 'send_sms' %}" class="text-brand-600 font-medium hover:underline">Send your first SMS</a>.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

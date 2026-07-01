@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Contacts — BulkSMS Nigeria{% endblock %}
+{% block content %}
+<div class="animate-fade-up">
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-900">Contacts</h1>
+        <p class="text-gray-500 mt-1">Manage your contact list and groups</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="font-semibold text-lg text-gray-900">All Contacts ({{ contacts|length }})</h3>
+                    <button onclick="document.getElementById('csv_file_input').click()" class="inline-flex items-center px-4 py-2 text-sm font-medium text-brand-600 bg-brand-50 rounded-xl hover:bg-brand-100 transition">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Import CSV
+                    </button>
+                    <input type="file" id="csv_file_input" accept=".csv" style="display:none" onchange="document.getElementById('csv_hidden_file').files = this.files; document.getElementById('csv_upload_form').submit()">
+                    <form id="csv_upload_form" method="POST" enctype="multipart/form-data" style="display:none">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="import_csv">
+                        <input type="file" name="csv_file" id="csv_hidden_file" onchange="this.form.submit()">
+                    </form>
+                </div>
+
+                {% if contacts %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left text-gray-500 border-b border-gray-100">
+                                <th class="py-3 px-4 font-medium">Name</th>
+                                <th class="py-3 px-4 font-medium">Phone</th>
+                                <th class="py-3 px-4 font-medium">Group</th>
+                                <th class="py-3 px-4 font-medium"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in contacts %}
+                            <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition">
+                                <td class="py-3 px-4 text-gray-900 font-medium">{{ c.name|default:"—" }}</td>
+                                <td class="py-3 px-4 font-mono text-gray-600">{{ c.phone }}</td>
+                                <td class="py-3 px-4">{% if c.group %}<span class="text-xs px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">{{ c.group.name }}</span>{% else %}<span class="text-gray-400">—</span>{% endif %}</td>
+                                <td class="py-3 px-4">
+                                    <a href="{% url 'delete_contact' c.id %}" class="text-red-400 hover:text-red-600 transition text-xs font-medium" onclick="return confirm('Delete this contact?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <p class="text-gray-400">No contacts yet. Add one below or import a CSV.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Add Contact</h3>
+                <form method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_contact">
+                    <input type="text" name="name" placeholder="Full name" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none text-sm">
+                    <input type="text" name="phone" placeholder="Phone (e.g. 08012345678)" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none text-sm">
+                    <select name="group" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none text-sm">
+                        <option value="">No group</option>
+                        {% for g in groups %}
+                        <option value="{{ g.id }}">{{ g.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold gradient-bg shadow-lg shadow-brand-500/20 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 text-sm">Add Contact</button>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Create Group</h3>
+                <form method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_group">
+                    <input type="text" name="group_name" placeholder="Group name" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none text-sm">
+                    <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/20 hover:shadow-xl transition-all duration-300 text-sm">Create Group</button>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Sender IDs</h3>
+                {% if sender_ids %}
+                <div class="space-y-3 mb-4">
+                    {% for sid in sender_ids %}
+                    <div class="flex justify-between items-center py-2 px-3 rounded-xl bg-gray-50">
+                        <span class="text-sm font-medium text-gray-900">{{ sid.name }}</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-full {% if sid.status == 'approved' %}bg-emerald-100 text-emerald-700{% elif sid.status == 'pending' %}bg-amber-100 text-amber-700{% else %}bg-red-100 text-red-700{% endif %}">
+                            {{ sid.status }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <form method="POST" action="{% url 'request_sender_id' %}" class="space-y-4">
+                    {% csrf_token %}
+                    <input type="text" name="name" placeholder="Sender ID (max 11 chars)" maxlength="11" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition outline-none text-sm uppercase">
+                    <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold gradient-bg shadow-lg shadow-brand-500/20 hover:shadow-xl transition-all duration-300 text-sm">Request Sender ID</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
