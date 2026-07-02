@@ -1,7 +1,7 @@
 <div align="center">
   <br/>
   <h1>📱 BulkSMS Nigeria</h1>
-  <p><strong>Nigeria's most affordable bulk SMS service — ₦6.99 per SMS</strong></p>
+  <p><strong>Nigeria's affordable bulk SMS service</strong></p>
 
   <br/>
 
@@ -28,7 +28,7 @@
 
 **Every Nigerian business needs to reach its customers.**
 
-Whether it's a boutique announcing a sale, a school sending exam reminders, or a church sharing event updates — SMS works where the internet doesn't. But the existing bulk SMS platforms charge too much, have clunky interfaces, or lock you into monthly subscriptions.
+Whether it's a boutique announcing a sale, a school sending exam reminders, or a church sharing event updates; SMS works where the internet doesn't. But the existing bulk SMS platforms charge too much, have clunky interfaces, or lock you into monthly subscriptions.
 
 **BulkSMS Nigeria** was built to fix that. One simple mission: **the cheapest rates, the best experience, zero nonsense.**
 
@@ -85,7 +85,7 @@ Pay only for what you send. No monthly fees. No hidden charges. No bloated inter
 |---|---|
 | **Backend** | Django 6.0, Django REST Framework |
 | **Frontend** | Django Templates, Tailwind CSS v3, HTMX |
-| **Database** | PostgreSQL (Neon — free tier) |
+| **Database** | PostgreSQL (Neon) |
 | **SMS Provider** | Africa's Talking (API) |
 | **Payments** | Paystack API, Flutterwave API |
 | **Email** | SendGrid (SMTP) |
@@ -139,7 +139,7 @@ python manage.py createsuperuser --email admin@example.com
 python manage.py runserver
 ```
 
-Visit `http://localhost:8000` — you're live.
+Visit `http://localhost:8000` and you're live.
 
 ---
 
